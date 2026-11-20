@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W Stuff — Payment Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #faf8f5;
+      --bg-card: #ffffff;
+      --bg-note: #fdf6ec;
+      --border-note: #f1dec2;
+      --text-note-title: #8a5a19;
+      --text-note-body: #6e4e23;
+      --text-primary: #1f1b18;
+      --text-secondary: #6b635b;
+      --text-muted: #968d84;
+      --accent-gold: #b8894a;
+      --accent-gold-hover: #9e7238;
+      --border-subtle: #ebe5dd;
+      --btn-bg: #ffffff;
+      --btn-hover-bg: #fcf9f4;
+      --btn-hover-border: #c59b62;
+      --shadow-card: 0 10px 30px -10px rgba(31, 27, 24, 0.06);
+      --shadow-btn: 0 2px 6px rgba(31, 27, 24, 0.04);
+      --shadow-btn-hover: 0 6px 16px rgba(184, 137, 74, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Banner (Pure CSS, Tanpa Gambar) */
+    header {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(197, 155, 98, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(184, 137, 74, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, #2b221c 0%, #3d3027 50%, #221b16 100%);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.6;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #ffffff;
+      padding: 0 20px;
+    }
+
+    .header-sparkle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(243, 215, 168, 0.35);
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #f3d7a8;
+    }
+
+    .header-content h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.3rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f5e6cf;
+    }
+
+    .header-subtitle span.line {
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background-color: rgba(245, 230, 207, 0.55);
+    }
+
+    /* Main Container */
+    main {
+      width: 100%;
+      max-width: 780px;
+      margin: -34px auto 0;
+      padding: 0 20px 56px;
+      position: relative;
+      z-index: 3;
+      flex: 1;
+    }
+
+    /* Important Note Card */
+    aside.note-box {
+      background-color: var(--bg-note);
+      border: 1px solid var(--border-note);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px -8px rgba(138, 90, 25, 0.12);
+    }
+
+    aside.note-box h2 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-note-title);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    aside.note-box h2::before {
+      content: '!';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--text-note-title);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    aside.note-box p {
+      font-size: 0.9rem;
+      color: var(--text-note-body);
+      line-height: 1.65;
+    }
+
+    /* Payment Selection Section */
+    section.payment-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .currency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 9999px;
+    }
+
+    /* Amount Buttons Grid */
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .amount-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 16px;
+      background-color: var(--btn-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-btn);
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .amount-btn:hover {
+      background-color: var(--btn-hover-bg);
+      border-color: var(--btn-hover-border);
+      color: var(--accent-gold-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-btn-hover);
+    }
+
+    .amount-btn:active {
+      transform: translateY(0);
+    }
+
+    /* PayPal Footer inside Card */
+    .paypal-note {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .paypal-note strong {
+      color: #003087;
+      font-weight: 700;
+    }
+
+    /* Page Footer */
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      header {
+        height: 225px;
+      }
+
+      main {
+        margin-top: -28px;
+        padding: 0 16px 40px;
+      }
+
+      aside.note-box {
+        padding: 18px 20px;
+      }
+
+      section.payment-card {
+        padding: 24px 20px;
+      }
+
+      .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .amount-btn {
+        padding: 14px 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="header-sparkle" aria-hidden="true">♔</div>
+      <h1>W Stuff</h1>
+      <div class="header-subtitle">
+        <span class="line"></span>
+        <span>Payment Portal</span>
+        <span class="line"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="note-box">
+      <h2>Important Note</h2>
+      <p>
+        Just a quick note: Buyers are responsible for PayPal fees (4.4% + $0.30 per transaction). We need to receive our exact agreed amount to process orders. If payment comes up short due to fee deductions, files will be held until remaining balances are settled. Please use our automated links below to avoid any issues!
+      </p>
+    </aside>
+
+    <section class="payment-card">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">SIMPLE &amp; SECURE</span>
+          <h2>Choose your amount</h2>
+        </div>
+        <span class="currency-badge">USD <span>·</span> US Dollars</span>
+      </div>
+
+      <div class="amount-grid">
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/5VHAL9RQB2WGN" rel="noopener noreferrer" target="_blank">Pay $7.5 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/35ZNBZK8G6P28" rel="noopener noreferrer" target="_blank">Pay $10 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/E49CFFX75QUYA" rel="noopener noreferrer" target="_blank">Pay $15 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/REZ3Y3BYKQKZG" rel="noopener noreferrer" target="_blank">Pay $20 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/links/X8GAYGPY9FWTY" rel="noopener noreferrer" target="_blank">Pay $30 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/WCR5R7JNKK75W" rel="noopener noreferrer" target="_blank">Pay $35 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/QU3EZ96EJJ8A8" rel="noopener noreferrer" target="_blank">Pay $40 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/YZF7XL9YYSWQC" rel="noopener noreferrer" target="_blank">Pay $50 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/NWSSTH39J8TT4" rel="noopener noreferrer" target="_blank">Pay $70 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/LKZPUZR8C2KPQ" rel="noopener noreferrer" target="_blank">Pay $75 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/9ZH59K92JMAPS" rel="noopener noreferrer" target="_blank">Pay $80 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/6AWKPY8LZZGNE" rel="noopener noreferrer" target="_blank">Pay $85 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/BVY2UANYQQFH2" rel="noopener noreferrer" target="_blank">Pay $90 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/X345SC8SLB76E" rel="noopener noreferrer" target="_blank">Pay $95 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/XYU4MFSWS6RAL" rel="noopener noreferrer" target="_blank">Pay $100 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/A6JRHKMXZH74A" rel="noopener noreferrer" target="_blank">Pay $105 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/R4BE3D7ETEC6E" rel="noopener noreferrer" target="_blank">Pay $110 USD</a>
+        <a class="amount-btn" href="https://www.paypal.com/ncp/payment/KTY82NDYQ69NJ" rel="noopener noreferrer" target="_blank">Pay $145 USD</a>
+      </div>
+
+      <div class="paypal-note">
+        <span>Secure payments processed by <strong>PayPal</strong></span>
+      </div>
+    </section>
+
+    <footer>
+      <span class="brand">W Stuff</span>
+      <span> · With care, always.</span>
+    </footer>
+  </main>
+
+</body>
+</html>
